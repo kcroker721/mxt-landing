@@ -18,10 +18,10 @@
       --amber: #E8A020;
       --amber-light: #F5C060;
       --amber-dark: #B07010;
-      --dark: #0E0E10;
-      --dark-2: #1A1A1E;
-      --dark-3: #242428;
-      --dark-4: #2E2E34;
+      --dark: #0A0A0C;
+      --dark-2: #13131A;
+      --dark-3: #1C1C26;
+      --dark-4: #26263A;
       --text: #F0EDE8;
       --text-muted: #9A9490;
       --text-dim: #6A6460;
@@ -37,6 +37,15 @@
       overflow-x: hidden;
     }
 
+    /* ── Canvas Background ── */
+    #bg-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
     /* ── Nav ── */
     nav {
       position: fixed;
@@ -46,34 +55,41 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(14,14,16,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      background: rgba(10,10,12,0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(232,160,32,0.1);
     }
 
     .nav-logo {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 900;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       color: var(--amber);
       text-decoration: none;
+      text-shadow: 0 0 30px rgba(232,160,32,0.5);
     }
 
     .nav-cta {
-      background: var(--amber);
+      background: linear-gradient(135deg, var(--amber), var(--amber-light));
       color: var(--dark);
       font-size: 14px;
       font-weight: 700;
-      padding: 10px 20px;
+      padding: 10px 22px;
       border-radius: 100px;
       text-decoration: none;
-      transition: background 0.2s;
+      transition: all 0.3s;
+      box-shadow: 0 0 20px rgba(232,160,32,0.3);
     }
 
-    .nav-cta:hover { background: var(--amber-light); }
+    .nav-cta:hover {
+      box-shadow: 0 0 40px rgba(232,160,32,0.6);
+      transform: translateY(-1px);
+    }
 
     /* ── Hero ── */
     .hero {
+      position: relative;
+      z-index: 1;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -81,45 +97,46 @@
       justify-content: center;
       text-align: center;
       padding: 120px 24px 80px;
-      position: relative;
-      overflow: hidden;
     }
 
-    .hero-glow {
-      position: absolute;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(232,160,32,0.15) 0%, transparent 70%);
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -60%);
-      pointer-events: none;
+    #cocktail-canvas {
+      width: 280px;
+      height: 280px;
+      margin-bottom: 32px;
+      filter: drop-shadow(0 0 40px rgba(232,160,32,0.4));
     }
 
     .hero-eyebrow {
       display: inline-block;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--amber);
-      background: rgba(232,160,32,0.12);
-      border: 1px solid rgba(232,160,32,0.25);
-      padding: 6px 16px;
+      background: rgba(232,160,32,0.08);
+      border: 1px solid rgba(232,160,32,0.3);
+      padding: 6px 18px;
       border-radius: 100px;
       margin-bottom: 28px;
+      animation: fadeUp 0.8s ease both;
     }
 
     .hero h1 {
-      font-size: clamp(42px, 8vw, 80px);
+      font-size: clamp(44px, 8vw, 88px);
       font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      max-width: 800px;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      max-width: 900px;
       margin-bottom: 24px;
+      animation: fadeUp 0.8s 0.1s ease both;
     }
 
-    .hero h1 span { color: var(--amber); }
+    .hero h1 .highlight {
+      color: transparent;
+      background: linear-gradient(135deg, var(--amber), var(--amber-light), #FF8C42);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
 
     .hero-sub {
       font-size: clamp(16px, 2.5vw, 20px);
@@ -127,6 +144,7 @@
       max-width: 520px;
       margin-bottom: 44px;
       line-height: 1.7;
+      animation: fadeUp 0.8s 0.2s ease both;
     }
 
     .hero-actions {
@@ -134,70 +152,98 @@
       gap: 14px;
       flex-wrap: wrap;
       justify-content: center;
+      animation: fadeUp 0.8s 0.3s ease both;
     }
 
     .btn-primary {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: var(--amber);
+      background: linear-gradient(135deg, var(--amber), var(--amber-light));
       color: var(--dark);
       font-size: 16px;
       font-weight: 700;
-      padding: 16px 32px;
+      padding: 16px 34px;
       border-radius: 100px;
       text-decoration: none;
-      transition: all 0.2s;
-      box-shadow: 0 0 40px rgba(232,160,32,0.3);
+      transition: all 0.3s;
+      box-shadow: 0 0 50px rgba(232,160,32,0.35), inset 0 1px 0 rgba(255,255,255,0.2);
     }
 
     .btn-primary:hover {
-      background: var(--amber-light);
-      box-shadow: 0 0 60px rgba(232,160,32,0.4);
-      transform: translateY(-1px);
+      box-shadow: 0 0 80px rgba(232,160,32,0.6), inset 0 1px 0 rgba(255,255,255,0.2);
+      transform: translateY(-2px) scale(1.02);
     }
 
     .btn-secondary {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: var(--dark-3);
+      background: rgba(255,255,255,0.05);
       color: var(--text);
       font-size: 16px;
       font-weight: 600;
-      padding: 16px 32px;
+      padding: 16px 34px;
       border-radius: 100px;
       text-decoration: none;
-      border: 1px solid var(--dark-4);
-      transition: all 0.2s;
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s;
     }
 
     .btn-secondary:hover {
-      background: var(--dark-4);
-      transform: translateY(-1px);
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(232,160,32,0.3);
+      transform: translateY(-2px);
     }
 
-    /* ── Problem/Solution ── */
-    .section {
+    /* ── Scroll indicator ── */
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.4;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-hint span { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ── Sections ── */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-inner {
       padding: 100px 24px;
       max-width: 1100px;
       margin: 0 auto;
     }
 
     .section-label {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--amber);
       margin-bottom: 16px;
     }
 
-    .section h2 {
-      font-size: clamp(30px, 5vw, 48px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
+    .section-inner h2 {
+      font-size: clamp(30px, 5vw, 52px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
       margin-bottom: 20px;
     }
 
@@ -208,7 +254,7 @@
       line-height: 1.7;
     }
 
-    /* ── Pain points ── */
+    /* ── Pain cards ── */
     .pain-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -217,18 +263,33 @@
     }
 
     .pain-card {
-      background: var(--dark-2);
-      border: 1px solid var(--dark-4);
-      border-radius: 20px;
-      padding: 28px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 24px;
+      padding: 32px;
+      backdrop-filter: blur(10px);
+      transition: all 0.4s;
+      transform: translateY(30px);
+      opacity: 0;
     }
 
-    .pain-emoji { font-size: 28px; margin-bottom: 14px; }
+    .pain-card.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .pain-card:hover {
+      border-color: rgba(232,160,32,0.25);
+      background: rgba(232,160,32,0.04);
+      transform: translateY(-4px);
+    }
+
+    .pain-emoji { font-size: 32px; margin-bottom: 16px; display: block; }
 
     .pain-card p {
       font-size: 16px;
       color: var(--text-muted);
-      line-height: 1.6;
+      line-height: 1.65;
       font-style: italic;
     }
 
@@ -243,25 +304,53 @@
     }
 
     .feature-card {
-      background: var(--dark-2);
-      border: 1px solid var(--dark-4);
-      border-radius: 20px;
-      padding: 32px;
-      transition: border-color 0.2s;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 24px;
+      padding: 36px;
+      backdrop-filter: blur(10px);
+      transition: all 0.4s;
+      transform: translateY(30px);
+      opacity: 0;
+      position: relative;
+      overflow: hidden;
     }
 
-    .feature-card:hover { border-color: rgba(232,160,32,0.3); }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(232,160,32,0.4), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-card.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(232,160,32,0.2);
+      background: rgba(232,160,32,0.03);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
 
     .feature-icon {
-      width: 48px;
-      height: 48px;
-      background: rgba(232,160,32,0.12);
-      border-radius: 14px;
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, rgba(232,160,32,0.15), rgba(232,160,32,0.05));
+      border: 1px solid rgba(232,160,32,0.2);
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
-      margin-bottom: 20px;
+      font-size: 24px;
+      margin-bottom: 22px;
     }
 
     .feature-card h3 {
@@ -276,24 +365,39 @@
       line-height: 1.65;
     }
 
+    /* ── Divider glow ── */
+    .glow-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(232,160,32,0.3), transparent);
+      margin: 0 auto;
+      max-width: 800px;
+    }
+
     /* ── Comparison ── */
     .comparison {
-      background: var(--dark-2);
-      border: 1px solid var(--dark-4);
-      border-radius: 24px;
-      padding: 48px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 28px;
+      padding: 52px;
       margin-top: 56px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 40px;
+      gap: 48px;
+      backdrop-filter: blur(10px);
+      transform: translateY(30px);
+      opacity: 0;
+      transition: all 0.6s;
     }
 
+    .comparison.visible { transform: translateY(0); opacity: 1; }
+
     .comparison-col h3 {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--dark-4);
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
     }
 
     .comparison-col.bad h3 { color: var(--text-muted); }
@@ -306,38 +410,99 @@
       margin-bottom: 14px;
       font-size: 15px;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     .comparison-item .icon { flex-shrink: 0; font-size: 16px; margin-top: 1px; }
     .comparison-col.good .comparison-item { color: var(--text); }
 
-    /* ── CTA Banner ── */
-    .cta-banner {
-      background: linear-gradient(135deg, var(--dark-2) 0%, rgba(232,160,32,0.08) 100%);
-      border: 1px solid rgba(232,160,32,0.2);
-      border-radius: 32px;
-      padding: 80px 48px;
+    /* ── Stats strip ── */
+    .stats-strip {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+      padding: 60px 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat {
       text-align: center;
-      margin: 0 24px 100px;
+      transform: translateY(20px);
+      opacity: 0;
+      transition: all 0.5s;
+    }
+
+    .stat.visible { transform: translateY(0); opacity: 1; }
+
+    .stat-number {
+      font-size: 48px;
+      font-weight: 900;
+      color: transparent;
+      background: linear-gradient(135deg, var(--amber), var(--amber-light));
+      -webkit-background-clip: text;
+      background-clip: text;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label { font-size: 14px; color: var(--text-muted); font-weight: 500; }
+
+    /* ── CTA Banner ── */
+    .cta-section {
+      position: relative;
+      z-index: 1;
+      padding: 0 24px 100px;
+    }
+
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(232,160,32,0.08) 0%, rgba(232,160,32,0.03) 50%, rgba(255,140,66,0.06) 100%);
+      border: 1px solid rgba(232,160,32,0.2);
+      border-radius: 36px;
+      padding: 90px 48px;
+      text-align: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle at center, rgba(232,160,32,0.06) 0%, transparent 60%);
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     .cta-banner h2 {
-      font-size: clamp(28px, 5vw, 48px);
+      position: relative;
+      font-size: clamp(30px, 5vw, 52px);
       font-weight: 900;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
       margin-bottom: 16px;
     }
 
     .cta-banner p {
+      position: relative;
       font-size: 18px;
       color: var(--text-muted);
-      margin-bottom: 40px;
+      margin-bottom: 44px;
     }
 
     /* ── Footer ── */
     footer {
-      border-top: 1px solid var(--dark-3);
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(255,255,255,0.06);
       padding: 32px 40px;
       display: flex;
       align-items: center;
@@ -346,136 +511,182 @@
       gap: 16px;
     }
 
-    footer .logo { font-size: 18px; font-weight: 900; color: var(--amber); }
+    footer .logo {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--amber);
+      text-shadow: 0 0 20px rgba(232,160,32,0.4);
+    }
 
     footer p { font-size: 14px; color: var(--text-dim); }
+    footer a { color: var(--text-muted); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+    footer a:hover { color: var(--amber); }
 
-    footer a { color: var(--text-muted); text-decoration: none; font-size: 14px; }
-    footer a:hover { color: var(--text); }
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     /* ── Mobile ── */
     @media (max-width: 640px) {
       nav { padding: 16px 20px; }
-      .comparison { grid-template-columns: 1fr; gap: 24px; padding: 28px; }
-      .cta-banner { padding: 48px 24px; margin: 0 16px 60px; }
+      .comparison { grid-template-columns: 1fr; gap: 28px; padding: 28px; }
+      .cta-banner { padding: 52px 24px; }
+      .stats-strip { gap: 40px; }
       footer { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Particle Background -->
+  <canvas id="bg-canvas"></canvas>
+
   <!-- Nav -->
   <nav>
     <a href="#" class="nav-logo">MXT</a>
-    <a href="https://apps.apple.com/us/app/mxt/id6756323088" class="nav-cta">Download Free</a>
+    <a href="https://apps.apple.com/us/app/mxt/id6756323088" class="nav-cta">Get the App — $0.99</a>
   </nav>
 
   <!-- Hero -->
   <section class="hero">
-    <div class="hero-glow"></div>
-    <div class="hero-eyebrow">Now available on the App Store</div>
-    <h1>Every great cocktail<br/>deserves to be <span>remembered</span></h1>
+    <canvas id="cocktail-canvas"></canvas>
+    <div class="hero-eyebrow">Now on the App Store</div>
+    <h1>Every great cocktail<br/>deserves to be <span class="highlight">remembered</span></h1>
     <p class="hero-sub">Rate, track, and share every drink you love. Discover the best cocktails at bars near you — recommended by people you actually trust.</p>
     <div class="hero-actions">
       <a href="https://apps.apple.com/us/app/mxt/id6756323088" class="btn-primary">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
         Download on App Store
       </a>
-      <a href="#features" class="btn-secondary">See how it works</a>
+      <a href="#features" class="btn-secondary">See how it works ↓</a>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
     </div>
   </section>
 
   <!-- Problem -->
-  <div class="section">
-    <p class="section-label">The problem</p>
-    <h2>Sound familiar?</h2>
-    <p class="section-sub">Finding a great cocktail shouldn't require a Google rabbit hole or a group chat that goes unanswered.</p>
-    <div class="pain-grid">
-      <div class="pain-card">
-        <div class="pain-emoji">🍹</div>
-        <p><strong>"I had the most amazing mezcal negroni last month"</strong> — at some bar — and I cannot for the life of me remember where or what it was called.</p>
-      </div>
-      <div class="pain-card">
-        <div class="pain-emoji">📍</div>
-        <p><strong>"We want to go out tonight"</strong> — but every bar looks the same on Google and a 4.2-star review from "Local Guide #7" means nothing.</p>
-      </div>
-      <div class="pain-card">
-        <div class="pain-emoji">💬</div>
-        <p><strong>"My friend always knows the best spots"</strong> — but I have to text them every time and hope they respond before we've already picked somewhere.</p>
+  <section>
+    <div class="section-inner">
+      <p class="section-label">The problem</p>
+      <h2>Sound familiar?</h2>
+      <p class="section-sub">Finding a great cocktail shouldn't require a Google rabbit hole or a group chat that goes unanswered.</p>
+      <div class="pain-grid">
+        <div class="pain-card">
+          <span class="pain-emoji">🍹</span>
+          <p><strong>"I had the most amazing mezcal negroni last month"</strong> — at some bar — and I cannot for the life of me remember where or what it was called.</p>
+        </div>
+        <div class="pain-card">
+          <span class="pain-emoji">📍</span>
+          <p><strong>"We want to go out tonight"</strong> — but every bar looks the same on Google and a 4.2-star review from "Local Guide #7" means nothing.</p>
+        </div>
+        <div class="pain-card">
+          <span class="pain-emoji">💬</span>
+          <p><strong>"My friend always knows the best spots"</strong> — but I have to text them every time and hope they respond before we've already picked somewhere.</p>
+        </div>
       </div>
     </div>
+  </section>
+
+  <div class="glow-divider"></div>
+
+  <!-- Stats -->
+  <div class="stats-strip">
+    <div class="stat">
+      <div class="stat-number">0–10</div>
+      <div class="stat-label">Precision drink ratings</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">∞</div>
+      <div class="stat-label">Drinks to discover</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">$0.99</div>
+      <div class="stat-label">One-time price</div>
+    </div>
   </div>
+
+  <div class="glow-divider"></div>
 
   <!-- Features -->
-  <div class="section" id="features">
-    <p class="section-label">How MXT works</p>
-    <h2>Your social cocktail journal</h2>
-    <p class="section-sub">Log what you drink, follow people with great taste, and never forget a great cocktail again.</p>
-    <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon">🥃</div>
-        <h3>Log every drink</h3>
-        <p>Post a cocktail with a photo, a 0–10 rating, the venue, and your notes. Your profile becomes a living record of everywhere you've been.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">👥</div>
-        <h3>Follow people you trust</h3>
-        <p>Your feed shows drinks from friends and people with taste you respect — not an algorithm trying to sell you something.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">📍</div>
-        <h3>Venue pages</h3>
-        <p>Every bar has a page showing the top-rated drinks ordered there, with real scores from real people. Know what to order before you sit down.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🗺️</div>
-        <h3>Map view</h3>
-        <p>See nearby venues rated by MXT users on a map. Tap any pin to see what people are drinking and how it's scoring.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🔔</div>
-        <h3>Real-time notifications</h3>
-        <p>Get notified when someone likes your post, comments on your drink, or starts following you.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🔍</div>
-        <h3>Discover tab</h3>
-        <p>Browse trending drinks and top-rated venues across the whole MXT community — not just people you follow.</p>
+  <section id="features">
+    <div class="section-inner">
+      <p class="section-label">How MXT works</p>
+      <h2>Your social cocktail journal</h2>
+      <p class="section-sub">Log what you drink, follow people with great taste, and never forget a great cocktail again.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🥃</div>
+          <h3>Log every drink</h3>
+          <p>Post a cocktail with a photo, a 0–10 rating, the venue, and your notes. Your profile becomes a living record of everywhere you've been.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👥</div>
+          <h3>Follow people you trust</h3>
+          <p>Your feed shows drinks from friends and people with taste you respect — not an algorithm trying to sell you something.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📍</div>
+          <h3>Venue pages</h3>
+          <p>Every bar has a page showing the top-rated drinks ordered there, with real scores from real people. Know what to order before you sit down.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🗺️</div>
+          <h3>Map view</h3>
+          <p>See nearby venues rated by MXT users on a map. Tap any pin to see what people are drinking and how it's scoring.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔔</div>
+          <h3>Real-time notifications</h3>
+          <p>Get notified when someone likes your post, comments on your drink, or starts following you.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3>Discover tab</h3>
+          <p>Browse trending drinks and top-rated venues across the whole MXT community — not just people you follow.</p>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- Comparison -->
-  <div class="section">
-    <p class="section-label">Why MXT</p>
-    <h2>Built different</h2>
-    <p class="section-sub">There's Untappd for beer and Vivino for wine. MXT is the cocktail equivalent — and it's actually social.</p>
-    <div class="comparison">
-      <div class="comparison-col bad">
-        <h3>Finding bars the old way</h3>
-        <div class="comparison-item"><span class="icon">❌</span><span>Generic Google reviews from strangers with no context</span></div>
-        <div class="comparison-item"><span class="icon">❌</span><span>No idea which specific drinks are actually worth ordering</span></div>
-        <div class="comparison-item"><span class="icon">❌</span><span>Texting friends and waiting for a reply while you're standing outside</span></div>
-        <div class="comparison-item"><span class="icon">❌</span><span>That amazing cocktail you had last month? Gone forever.</span></div>
-      </div>
-      <div class="comparison-col good">
-        <h3>Finding bars with MXT</h3>
-        <div class="comparison-item"><span class="icon">✓</span><span>Recommendations from people you follow and actually trust</span></div>
-        <div class="comparison-item"><span class="icon">✓</span><span>Drink-level ratings — know the best order at every bar</span></div>
-        <div class="comparison-item"><span class="icon">✓</span><span>Map view shows you what's rated nearby, right now</span></div>
-        <div class="comparison-item"><span class="icon">✓</span><span>Every drink you love, logged, rated, and remembered</span></div>
+  <section>
+    <div class="section-inner">
+      <p class="section-label">Why MXT</p>
+      <h2>Built different</h2>
+      <p class="section-sub">There's Untappd for beer and Vivino for wine. MXT is the cocktail equivalent — and it's actually social.</p>
+      <div class="comparison">
+        <div class="comparison-col bad">
+          <h3>Finding bars the old way</h3>
+          <div class="comparison-item"><span class="icon">❌</span><span>Generic Google reviews from strangers with no context</span></div>
+          <div class="comparison-item"><span class="icon">❌</span><span>No idea which specific drinks are actually worth ordering</span></div>
+          <div class="comparison-item"><span class="icon">❌</span><span>Texting friends and waiting for a reply while you're standing outside</span></div>
+          <div class="comparison-item"><span class="icon">❌</span><span>That amazing cocktail you had last month? Gone forever.</span></div>
+        </div>
+        <div class="comparison-col good">
+          <h3>Finding bars with MXT</h3>
+          <div class="comparison-item"><span class="icon">✓</span><span>Recommendations from people you follow and actually trust</span></div>
+          <div class="comparison-item"><span class="icon">✓</span><span>Drink-level ratings — know the best order at every bar</span></div>
+          <div class="comparison-item"><span class="icon">✓</span><span>Map view shows you what's rated nearby, right now</span></div>
+          <div class="comparison-item"><span class="icon">✓</span><span>Every drink you love, logged, rated, and remembered</span></div>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- CTA -->
-  <div class="cta-banner">
-    <h2>Start tracking your drinks today</h2>
-    <p>Just $0.99 on the App Store. No subscription, no nonsense.</p>
-    <a href="https://apps.apple.com/us/app/mxt/id6756323088" class="btn-primary">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-      Download on App Store
-    </a>
+  <div class="cta-section">
+    <div class="cta-banner">
+      <h2>Start tracking your drinks today</h2>
+      <p>Just $0.99. No subscription, no nonsense.</p>
+      <a href="https://apps.apple.com/us/app/mxt/id6756323088" class="btn-primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Download on App Store
+      </a>
+    </div>
   </div>
 
   <!-- Footer -->
@@ -485,5 +696,267 @@
     <a href="https://apps.apple.com/us/app/mxt/id6756323088">App Store</a>
   </footer>
 
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    // ── Particle Background ──────────────────────────────────────────────────
+    const bgCanvas = document.getElementById('bg-canvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    let W, H, particles = [], mouse = { x: 0, y: 0 };
+
+    function resizeBg() {
+      W = bgCanvas.width = window.innerWidth;
+      H = bgCanvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = Math.floor((W * H) / 12000);
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 1.5 + 0.3,
+          dx: (Math.random() - 0.5) * 0.3,
+          dy: (Math.random() - 0.5) * 0.3,
+          alpha: Math.random() * 0.6 + 0.1,
+          pulse: Math.random() * Math.PI * 2,
+        });
+      }
+    }
+
+    function drawParticles() {
+      bgCtx.clearRect(0, 0, W, H);
+
+      // Connect nearby particles
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 120) {
+            bgCtx.beginPath();
+            bgCtx.strokeStyle = `rgba(232,160,32,${0.05 * (1 - dist / 120)})`;
+            bgCtx.lineWidth = 0.5;
+            bgCtx.moveTo(particles[i].x, particles[i].y);
+            bgCtx.lineTo(particles[j].x, particles[j].y);
+            bgCtx.stroke();
+          }
+        }
+      }
+
+      // Draw particles
+      particles.forEach(p => {
+        p.pulse += 0.02;
+        const alpha = p.alpha * (0.7 + 0.3 * Math.sin(p.pulse));
+
+        // Mouse attraction
+        const mdx = mouse.x - p.x;
+        const mdy = mouse.y - p.y;
+        const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+        if (mdist < 200) {
+          p.x += mdx * 0.001;
+          p.y += mdy * 0.001;
+        }
+
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 0 || p.x > W) p.dx *= -1;
+        if (p.y < 0 || p.y > H) p.dy *= -1;
+
+        bgCtx.beginPath();
+        bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        bgCtx.fillStyle = `rgba(232,160,32,${alpha})`;
+        bgCtx.fill();
+      });
+
+      requestAnimationFrame(drawParticles);
+    }
+
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    window.addEventListener('resize', () => { resizeBg(); initParticles(); });
+    resizeBg(); initParticles(); drawParticles();
+
+    // ── 3D Martini Glass (Three.js) ──────────────────────────────────────────
+    const cocktailCanvas = document.getElementById('cocktail-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas: cocktailCanvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.setSize(280, 280);
+    renderer.shadowMap.enabled = true;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+    camera.position.set(0, 0.3, 6);
+    camera.lookAt(0, 0, 0);
+
+    // Lights
+    scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+
+    const keyLight = new THREE.PointLight(0xE8A020, 4, 20);
+    keyLight.position.set(4, 4, 4);
+    scene.add(keyLight);
+
+    const fillLight = new THREE.PointLight(0xFFD080, 2, 15);
+    fillLight.position.set(-4, 2, 2);
+    scene.add(fillLight);
+
+    const backLight = new THREE.PointLight(0xffffff, 1.5, 10);
+    backLight.position.set(0, -2, -4);
+    scene.add(backLight);
+
+    // Materials
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: 0xCCDDFF,
+      metalness: 0.0,
+      roughness: 0.0,
+      transparent: true,
+      opacity: 0.12,
+      reflectivity: 1.0,
+      side: THREE.DoubleSide,
+    });
+
+    const glassEdgeMat = new THREE.MeshStandardMaterial({
+      color: 0xFFEEAA,
+      metalness: 0.2,
+      roughness: 0.05,
+      transparent: true,
+      opacity: 0.45,
+    });
+
+    const liquidMat = new THREE.MeshPhysicalMaterial({
+      color: 0xC8F0C0,
+      metalness: 0.0,
+      roughness: 0.05,
+      transparent: true,
+      opacity: 0.55,
+      side: THREE.FrontSide,
+    });
+
+    const goldMat = new THREE.MeshStandardMaterial({
+      color: 0xF5C060,
+      metalness: 0.9,
+      roughness: 0.1,
+    });
+
+    const group = new THREE.Group();
+
+    // ── Martini glass using LatheGeometry (proper V-shape profile) ──
+    // Profile points [radius, height] from bottom to top
+    const glassProfile = [
+      new THREE.Vector2(0.50, -1.70),  // outer base edge
+      new THREE.Vector2(0.50, -1.60),  // base top outer
+      new THREE.Vector2(0.07, -1.55),  // base inner — narrow into stem
+      new THREE.Vector2(0.055, -0.50), // stem top
+      new THREE.Vector2(0.08,  -0.42), // slight flare at bowl junction
+      new THREE.Vector2(0.38,  -0.05), // bowl lower
+      new THREE.Vector2(0.72,   0.45), // bowl mid
+      new THREE.Vector2(1.05,   0.95), // bowl upper
+      new THREE.Vector2(1.28,   1.38), // rim
+      new THREE.Vector2(1.32,   1.42), // rim flare top
+    ];
+
+    const glassGeo = new THREE.LatheGeometry(glassProfile, 80);
+    const glass = new THREE.Mesh(glassGeo, glassMat);
+    group.add(glass);
+
+    // Glass edge highlight (wire-thin outer shell for glint)
+    const edgeProfile = [
+      new THREE.Vector2(0.055, -0.50),
+      new THREE.Vector2(0.08,  -0.42),
+      new THREE.Vector2(0.38,  -0.05),
+      new THREE.Vector2(0.72,   0.45),
+      new THREE.Vector2(1.05,   0.95),
+      new THREE.Vector2(1.28,   1.38),
+      new THREE.Vector2(1.32,   1.43),
+    ];
+    const edgeGeo = new THREE.LatheGeometry(edgeProfile, 80);
+    const edge = new THREE.Mesh(edgeGeo, glassEdgeMat);
+    group.add(edge);
+
+    // Liquid inside bowl — pale cocktail, fills 75% of the bowl
+    const liquidProfile = [
+      new THREE.Vector2(0.01,  -0.40),
+      new THREE.Vector2(0.28,  -0.07),
+      new THREE.Vector2(0.56,   0.36),
+      new THREE.Vector2(0.84,   0.80),
+      new THREE.Vector2(0.84,   0.82), // flat surface top
+      new THREE.Vector2(0.01,   0.82),
+    ];
+    const liquidGeo = new THREE.LatheGeometry(liquidProfile, 80);
+    const liquid = new THREE.Mesh(liquidGeo, liquidMat);
+    group.add(liquid);
+
+    // Rim — thin ring sitting right at the top edge of the glass
+    const rimGeo = new THREE.TorusGeometry(1.30, 0.018, 12, 80);
+    const rimMesh = new THREE.Mesh(rimGeo, goldMat);
+    rimMesh.position.y = 1.42;
+    rimMesh.rotation.x = Math.PI / 2; // lay flat like a real rim
+    group.add(rimMesh);
+
+    // Base disc
+    const baseGeo = new THREE.CylinderGeometry(0.50, 0.45, 0.07, 64);
+    const baseMesh = new THREE.Mesh(baseGeo, goldMat);
+    baseMesh.position.y = -1.635;
+    group.add(baseMesh);
+
+    // Olive on a pick (classic martini garnish)
+    const oliveGeo = new THREE.SphereGeometry(0.09, 16, 16);
+    const oliveMat = new THREE.MeshStandardMaterial({ color: 0x4A7C3F, metalness: 0.1, roughness: 0.6 });
+    const olive = new THREE.Mesh(oliveGeo, oliveMat);
+    olive.position.set(0.5, 1.22, 0);
+
+    const pickGeo = new THREE.CylinderGeometry(0.008, 0.008, 0.9, 8);
+    const pickMat = new THREE.MeshStandardMaterial({ color: 0xF5C060, metalness: 0.8, roughness: 0.2 });
+    const pick = new THREE.Mesh(pickGeo, pickMat);
+    pick.rotation.z = Math.PI / 2.8;
+    pick.position.set(0.18, 1.28, 0);
+    group.add(olive);
+    group.add(pick);
+
+    // Floating sparkle particles
+    const floatGeo = new THREE.BufferGeometry();
+    const floatCount = 50;
+    const floatPos = new Float32Array(floatCount * 3);
+    for (let i = 0; i < floatCount; i++) {
+      const theta = Math.random() * Math.PI * 2;
+      const r = 1.6 + Math.random() * 0.9;
+      floatPos[i * 3]     = Math.cos(theta) * r;
+      floatPos[i * 3 + 1] = (Math.random() - 0.5) * 3.5;
+      floatPos[i * 3 + 2] = Math.sin(theta) * r;
+    }
+    floatGeo.setAttribute('position', new THREE.BufferAttribute(floatPos, 3));
+    const floatMat = new THREE.PointsMaterial({ color: 0xF5C060, size: 0.05, transparent: true, opacity: 0.6 });
+    const floatPoints = new THREE.Points(floatGeo, floatMat);
+    group.add(floatPoints);
+
+    scene.add(group);
+
+    // Animate
+    let t = 0;
+    function animateCocktail() {
+      requestAnimationFrame(animateCocktail);
+      t += 0.008;
+      group.rotation.y = t * 0.35;
+      group.position.y = Math.sin(t * 0.7) * 0.07;
+      keyLight.position.x = Math.cos(t) * 4;
+      keyLight.position.z = Math.sin(t) * 4;
+      floatPoints.rotation.y = -t * 0.15;
+      renderer.render(scene, camera);
+    }
+    animateCocktail();
+
+    // ── Scroll Animations ────────────────────────────────────────────────────
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.pain-card, .feature-card, .comparison, .stat').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
 </body>
 </html>
